@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>蒙古国家自然科学博物馆 · 中蒙术语对照表</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', 'Microsoft YaHei', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: #f2f4f8;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 20px 30px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1500px;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            backdrop-filter: blur(2px);
+            transition: all 0.2s;
+        }
+
+        .header {
+            background: #ffffffdd;
+            backdrop-filter: blur(8px);
+            padding: 24px 28px 16px 28px;
+            border-bottom: 1px solid #e9ecf2;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            background: linear-gradient(145deg, #1a2e3f, #2c4b60);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0 0 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        h1::after {
+            content: '🏛️';
+            font-size: 2rem;
+            background: none;
+            -webkit-text-fill-color: initial;
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.1));
+        }
+
+        .subtitle {
+            color: #4f5b68;
+            font-size: 0.95rem;
+            border-left: 4px solid #b3b9c4;
+            padding-left: 16px;
+            margin-top: 6px;
+            font-weight: 400;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px 20px;
+            padding: 18px 28px;
+            background: #f9fafc;
+            border-bottom: 1px solid #dee2e9;
+        }
+
+        .search-wrapper {
+            display: flex;
+            align-items: center;
+            flex: 2 1 300px;
+            gap: 6px;
+            background: white;
+            border: 1px solid #ccd2dc;
+            border-radius: 48px;
+            padding: 4px 4px 4px 20px;
+            transition: 0.15s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+        .search-wrapper:focus-within {
+            border-color: #2c6b9c;
+            box-shadow: 0 0 0 3px rgba(44,107,156,0.2);
+        }
+
+        #search {
+            width: 100%;
+            border: none;
+            padding: 12px 8px 12px 0;
+            font-size: 1rem;
+            background: transparent;
+            outline: none;
+            font-weight: 400;
+            color: #1e2a36;
+        }
+        #search::placeholder {
+            color: #919fb1;
+            font-weight: 300;
+            letter-spacing: -0.2px;
+        }
+
+        .clear-btn {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            line-height: 1;
+            cursor: pointer;
+            color: #7f8c9f;
+            padding: 0 8px 0 4px;
+            transition: 0.1s;
+            border-radius: 30px;
+        }
+        .clear-btn:hover {
+            color: #1f2a3a;
+            background: #eef2f6;
+        }
+
+        .stats-badge {
+            background: white;
+            border-radius: 36px;
+            padding: 8px 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #2b3d51;
+            border: 1px solid #d0d8e3;
+            box-shadow: 0 2px 5px #e1e6ed;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stats-badge span {
+            font-weight: 700;
+            color: #1f4a76;
+            background: #e5ecf5;
+            padding: 4px 12px;
+            border-radius: 40px;
+            margin-left: 6px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: white;
+            border: 1px solid #bac3d0;
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #2f4053;
+            cursor: pointer;
+            transition: 0.1s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.02);
+        }
+        .btn:hover {
+            background: #e6ecf5;
+            border-color: #8fa0b8;
+            box-shadow: 0 7px 12px rgba(36, 55, 80, 0.1);
+            transform: translateY(-1px);
+        }
+        .btn:active {
+            background: #cfdbea;
+            transform: translateY(1px);
+            box-shadow: none;
+        }
+
+        .add-section {
+            background: #f4f8ff;
+            padding: 16px 28px;
+            border-bottom: 1px dashed #bcc9db;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 15px;
+        }
+        .add-input {
+            flex: 1 1 250px;
+            padding: 12px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            background: white;
+            transition: 0.15s;
+        }
+        .add-input:focus {
+            border-color: #2f6e9e;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(47,110,158,0.2);
+        }
+        .add-btn {
+            background: #1d3f5c;
+            border: none;
+            color: white;
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            transition: 0.15s;
+            box-shadow: 0 4px 8px rgba(0,40,70,0.2);
+            white-space: nowrap;
+        }
+        .add-btn:hover {
+            background: #255d82;
+            transform: scale(1.02);
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            overflow-y: auto;
+            max-height: 60vh;
+            scrollbar-width: thin;
+            scrollbar-color: #b6c2d0 #f1f4f9;
+            border-radius: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.95rem;
+            min-width: 780px;
+        }
+
+        thead {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        th {
+            background: #20303e;
+            color: #f2f7ff;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 18px 12px;
+            white-space: nowrap;
+            border-right: 1px solid #354b5e;
+            letter-spacing: 0.02em;
+        }
+        th:last-child {
+            border-right: none;
+        }
+
+        td {
+            padding: 12px 12px;
+            border-bottom: 1px solid #e5eaf0;
+            border-right: 1px solid #edf2f8;
+            vertical-align: middle;
+            background-color: white;
+            transition: background 0.1s;
+        }
+        td:last-child {
+            border-right: none;
+        }
+
+        tbody tr:hover td {
+            background: #f4f9ff;
+        }
+
+        .action-btn {
+            background: transparent;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            margin: 0 4px;
+            padding: 6px 8px;
+            border-radius: 30px;
+            transition: 0.1s;
+            line-height: 1;
+        }
+        .action-btn.edit-btn { color: #2b6a9e; }
+        .action-btn.delete-btn { color: #c24a4a; }
+        .action-btn.save-btn { color: #1f8b4c; }
+        .action-btn.cancel-btn { color: #7f8c8d; }
+        .action-btn:hover {
+            background: #e9ecf3;
+            transform: scale(1.1);
+        }
+
+        .edit-input {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #91a9c2;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            background: white;
+        }
+
+        .no-result-message {
+            text-align: center;
+            padding: 40px 20px;
+            background: #f8faff;
+            color: #617388;
+            font-size: 1.1rem;
+            border-top: 1px dashed #bac9dc;
+        }
+
+        .no-result-message.hidden {
+            display: none;
+        }
+
+        .footer-note {
+            padding: 16px 28px 14px;
+            font-size: 0.85rem;
+            color: #5d6f83;
+            background: #f0f4fa;
+            border-top: 1px solid #dde3ec;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .badge-icon {
+            background: #2f5575;
+            color: white;
+            border-radius: 20px;
+            padding: 3px 14px;
+            font-size: 0.8rem;
+            margin-left: 12px;
+        }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; border-radius: 0; }
+            .toolbar, .add-section, .footer-note, .btn, .clear-btn, .stats-badge, .action-btn { display: none; }
+            thead { position: static; }
+            th { background: #333; color: white; }
+            td { border: 1px solid #aaa; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <!-- 标题改为：蒙古国家自然科学博物馆.中蒙术语对照表 -->
+        <h1>蒙古国家自然科学博物馆.中蒙术语对照表</h1>
+        <div class="subtitle">
+            <span>Архитектурны дэлгэрэнгүй зураг · Хятад-Монгол нэр томьёо (Музей)</span>
+            <!-- 制作人已移至右下角，此处删除 -->
+        </div>
+    </div>
+
+    <div class="toolbar">
+        <div class="search-wrapper">
+            <input type="text" id="search" placeholder="搜索中文或蒙古文…" autocomplete="off">
+            <button class="clear-btn" id="clearSearch" title="清空搜索">✕</button>
+        </div>
+
+        <div class="stats-badge">
+            📋 词条 <span id="termCount">0</span> / <span id="totalCount">0</span>
+        </div>
+
+        <div class="actions">
+            <button class="btn" id="exportCsvBtn" title="导出全部术语为CSV (UTF-8)">📥 导出CSV</button>
+            <button class="btn" id="resetDataBtn" title="恢复默认术语表（基于Excel导入）">↺ 重置默认</button>
+        </div>
+    </div>
+
+    <div class="add-section">
+        <input type="text" id="newCn" class="add-input" placeholder="中文术语 (例如: 新展柜)" autocomplete="off">
+        <input type="text" id="newMn" class="add-input" placeholder="Монгол (例如: Шинэ витрин)" autocomplete="off">
+        <button class="add-btn" id="addTermBtn">+ 添加术语</button>
+    </div>
+
+    <div class="table-wrapper">
+        <table id="termsTable">
+            <thead>
+                <tr>
+                    <th>中文 CN</th>
+                    <th>Монгол MN</th>
+                    <th style="width: 100px;">操作</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <!-- 动态由JavaScript渲染 -->
+            </tbody>
+        </table>
+    </div>
+
+    <div id="noResultMessage" class="no-result-message hidden">
+        ⚡ 没有匹配的术语 · Нэр томьёо олдсонгүй
+    </div>
+
+    <div class="footer-note">
+        <span>📌 共 <span id="footerTotal">0</span> 条术语 · 基于Excel文件更新 · 支持本地存储</span>
+        <!-- 制作人放在右下角（右侧） -->
+        <span class="badge-icon">制作人：祁晓彦</span>
+    </div>
+</div>
+
+<script>
+(function() {
+    // ====================  根据Excel文件更新的默认术语数据 (120条) ====================
+    const DEFAULT_TERMS = [
+        ['国家自然科学博物馆', 'Байгалийн шинжлэх ухааны үндэсний музей'],
+        ['原建筑平面图', 'Анхны барилгын давхар/план зураг"'],
+        ['平面布置图', 'Давхрын зохион байгуулалтын зураг'],
+        ['隔墙尺寸定位图', 'Хуваалтын хананы хэмжээ, байршлын зураг'],
+        ['顶面布置图', 'Таазны төлөвлөгөөний зураг'],
+        ['综合天花图', 'Таазны иж бүрэн дэлгэрэнгүй зураг'],
+        ['地面铺装图', 'Шалны өнгөлгөөний зураг'],
+        ['立面索引图', 'Фасадын индекс зураг'],
+        ['立面图', 'Фасадын зураг'],
+        ['剖面图', 'Огтлолын зураг'],
+        ['大样图', 'Нарийвчилсан хэсгийн зураг'],
+        ['定制图', 'Захиалгат үйлдвэрлэлийн зураг'],
+        ['平面图', 'План зураг'],
+        ['正立面图', 'Урд фасад зураг'],
+        ['左侧立面图', 'Зүүн фасад зураг'],
+        ['右侧立面图', 'Баруун фасад зураг'],
+        ['第一展厅', 'Үзэсгэлэнгийн 1-р танхим'],
+        ['第二展厅', 'Үзэсгэлэнгийн 2-р танхим'],
+        ['第三展厅', 'Үзэсгэлэнгийн 3-р танхим'],
+        ['第四展厅', 'Үзэсгэлэнгийн 4-р танхим'],
+        ['第五展厅', 'Үзэсгэлэнгийн 5-р танхим'],
+        ['第六展厅', 'Үзэсгэлэнгийн 6-р танхим'],
+        ['第七展厅', 'Үзэсгэлэнгийн 7-р танхим'],
+        ['入口', 'Нэвтрэх\\орц'],
+        ['出口', 'Гарц'],
+        ['定制展台', 'Захиалгат үзмэрийн тавцан'],
+        ['定制多功能展台', 'Олон үйлдэлт захиалгат тавцан'],
+        ['定制异形展台', 'Тусгай зориулалтын  захиалгат тавцан'],
+        ['定制地台', 'Захиалгат үзмэрийн тавцан'],
+        ['定制场景展台', 'Захиалгат үзмэрийн бүүт'],
+        ['定制说明牌', 'Захиалгат мэдээллийн самбар'],
+        ['图文展板', 'Зурагт тайлбарын самбар'],
+        ['一级标题板', 'Тэргүүн гарчгийн самбар'],
+        ['二级标题板', 'Дэд гарчгийн самбар'],
+        ['模型', 'Загвар\\Модель'],
+        ['场景复原', 'Дүрс сэргээх (сцений реконструкц)'],
+        ['微缩景观', 'Микро ландшафт'],
+        ['灯箱', 'Гэрэлт самбар/Лайтбокс'],
+        ['立体模型', '3D загвар/макет'],
+        ['可互动展品', 'Интерактив үзмэр'],
+        ['背景画', 'Фон зураг'],
+        ['壁画', 'Дэвсргэр ханын зураг/мурал'],
+        ['电子放大镜', 'Дижитал томруулагч шил (дижитал микроскоп)'],
+        ['抽屉', 'Шургуулга'],
+        ['电子地图', 'Цахим газрын зураг'],
+        ['设备间', 'Тоног төхөөрөмжийн өрөө'],
+        ['玻璃护栏', 'Шилэн хаалт'],
+        ['金属护栏', 'Металл хаалт'],
+        ['休息椅', 'Амралтын сандал'],
+        ['展柜', 'Үзэсгэлэнгийн хайрцагнууд'],
+        ['通柜', 'Нээлттэй үзмэрийн хайрцагнууд'],
+        ['中心柜', 'Төвийн үзмэрийн хайрцаг'],
+        ['台面柜', 'Гадаргын шүүгээ'],
+        ['俯视柜', 'Панорам/Дээд хэсэг харагдах шүүгээ'],
+        ['精品柜', 'Тусгай үзмэрийн  шүүгээ'],
+        ['龛柜', 'Ниши шүүгээ'],
+        ['圆形展台', 'Дугуй үзмэрийн тавцан'],
+        ['圆形展柜', 'Дугуй үзмэрийн шүүгээ'],
+        ['互动装置', 'Интерактив төхөөрөмж'],
+        ['互动沙盘', 'Интерактив элсэн ширээ'],
+        ['电子沙盘', 'Дижитал элсэн ширээ'],
+        ['多媒体', 'Мультимедиа систем'],
+        ['投影机', 'Проектор'],
+        ['LED屏幕', 'LED дэлгэц'],
+        ['32寸触摸屏', '32” мэдрэгчтэй дэлгэц'],
+        ['55寸触摸屏', '55” мэдрэгчтэй дэлгэц'],
+        ['21.5寸触摸屏', '21.5” мэдрэгчтэй дэлгэц'],
+        ['43寸触摸屏', '43” мэдрэгчтэй дэлгэц'],
+        ['43寸广告机', '43” реклам самбар'],
+        ['55寸广告机', '55” реклам самбар'],
+        ['全息影像', 'Холографик дүрслэл'],
+        ['展壁以上墙面、原顶面及设备层喷黑', 'Үзмэрийн ханыг дээш хүртэл, анхны тааз болон техник давхаргыг хар будаг /цайвар гүйлт/ хийх'],
+        ['方形铝格栅吊顶', 'Дөрвөлжин хөнгөн цагаан дүүжин тааз'],
+        ['石膏板吊顶', 'Дүүжин таазны гипсэн хавтан'],
+        ['矿棉板吊顶', 'Дүүжин таазны минерал хавтан'],
+        ['微孔铝板顶面', 'Жижиг нүхтэй хөнгөн цагаан хавтан тааз'],
+        ['手绘星空效果顶面', 'Гараар зурсан одны эффекттэй тааз'],
+        ['预制水磨石地面', 'Урьдчилан бэлдсэн терраццо шал'],
+        ['石材地面', 'Чулуун шал'],
+        ['景工地物（美工现场制作）', 'Ландшафт/декораци талбай дээр бэлтгэн засах ажил'],
+        ['过门石', 'Чулуун шалны шилжилтийн хашлага'],
+        ['立体字', '3D үсэг'],
+        ['宣绒布喷绘', 'Флок/даавуун дээр хэвлэх (флок хэвлэл)'],
+        ['1.0厚成品铝板踢脚', '1 мм зузаантай бэлэн хөнгөн цагаан  хөвөө'],
+        ['图板', 'Техникийн самбар/график самбар'],
+        ['化学元素', 'Химийн элемент'],
+        ['调色水性漆', 'Өнгө тохируулсан усан суурьтай лак'],
+        ['轻钢龙骨骨架', 'Хөнгөн ган каркас'],
+        ['φ8钢筋吊杆', 'φ8 мм арматур/суналтын дүүжин саваа'],
+        ['30长∠30角钢', '30×30 мм өнцөгт ган булан төмөр'],
+        ['M8膨胀螺栓与原建筑墙体锚固', 'M8 өргөгдөх анкер боолт — барилгын анхны ханыг бэхлэх'],
+        ['75系列轻钢龙骨', '75 цуврал хөнгөн ган каркас (Си төмөр)'],
+        ['100系列轻钢龙骨', '100 цуврал хөнгөн ган каркас'],
+        ['镀锌方钢管', 'Зэвэрдэггүй дөрвөлжин ган хоолой'],
+        ['8厚硅酸钙板', '8 мм кальцийн силикат хавтан'],
+        ['9.5厚纸面石膏板', '9.5 мм цаастай гипсэн хавтан'],
+        ['石膏腻子嵌缝处理，满刮2遍成品腻子找平', 'Гипсэн шаваасны чигжээс, тэгшлэхэд зориулсан хоёр давхар өнгөлсөн шаваас'],
+        ['可拆卸磁吸面板', 'Салгаж авах боломжтой соронзон наалддаг хавтан'],
+        ['定制亚克力面罩', 'Захиалгат акрил бүрхүүл/пано'],
+        ['冲压钢板粉末喷涂', 'Дөрвөлжөн ган хавтан  порошк будгаар бүрэх'],
+        ['玻璃护栏', 'Шилэн хашлага'],
+        ['带散热孔上封板', 'Агааржуулалтын нүхтэй хаалт'],
+        ['专用型材', 'Тусгай профайл/профиль материал'],
+        ['专用锁具', 'Тусгай зориулалтын түгжээ'],
+        ['电子锁', 'Электрон түгжээ'],
+        ['机械锁', 'Механик түгжээ'],
+        ['LED射灯（可调光）(深防眩)', 'LED прожектор (бүдэгрүүлэх боломжтой) (гүн гялбааны эсрэг)'],
+        ['LED洗墙灯（可调光)', 'LED ханын гэрэл (бүдэгрүүлэх боломжтой)'],
+        ['LED条形灯（可调光）', 'LED туузан гэрэл (бүдэгрүүлэх боломжтой)'],
+        ['LED伸缩立杆灯', 'LED тэлдэг босоо гэрэл'],
+        ['此组灯具单独调光', 'Энэхүү гэрлийн багцад зориулсан тусдаа бүдэгрүүлэлт'],
+        ['软管', 'Уян хоолой'],
+        ['玻璃', 'Шил'],
+        ['木背板包展布', 'Үзмэрийн модон арын самбар дээр  даавуу суулгах'],
+        ['钣金底板喷塑', 'Ган доорх хавтан порошк бүрэх'],
+        ['开启机构', 'Нээх механизм'],
+        ['金属骨架', 'Метал каркас'],
+        ['合页装置', 'Нугасны төхөөрөмж'],
+        ['地脚', 'Шалны тулгуур'],
+        ['脚轮', 'Дугуйт бул']
+    ];
+
+    // 数据存储
+    let termsData = [];
+    let editingIndex = -1;
+
+    // DOM 元素
+    const tbody = document.getElementById('tableBody');
+    const searchInput = document.getElementById('search');
+    const clearBtn = document.getElementById('clearSearch');
+    const noResultDiv = document.getElementById('noResultMessage');
+    const termCountSpan = document.getElementById('termCount');
+    const totalCountSpan = document.getElementById('totalCount');
+    const footerTotalSpan = document.getElementById('footerTotal');
+    const exportBtn = document.getElementById('exportCsvBtn');
+    const resetBtn = document.getElementById('resetDataBtn');
+    const addTermBtn = document.getElementById('addTermBtn');
+    const newCnInput = document.getElementById('newCn');
+    const newMnInput = document.getElementById('newMn');
+
+    // 加载本地存储或默认
+    function loadData() {
+        const stored = localStorage.getItem('glossaryTerms');
+        if (stored) {
+            try {
+                termsData = JSON.parse(stored);
+                if (!Array.isArray(termsData) || (termsData.length > 0 && !Array.isArray(termsData[0]))) {
+                    termsData = DEFAULT_TERMS.map(item => [item[0], item[1]]);
+                }
+            } catch {
+                termsData = DEFAULT_TERMS.map(item => [item[0], item[1]]);
+            }
+        } else {
+            termsData = DEFAULT_TERMS.map(item => [item[0], item[1]]);
+        }
+    }
+
+    function saveData() {
+        localStorage.setItem('glossaryTerms', JSON.stringify(termsData));
+    }
+
+    function resetToDefault() {
+        if (confirm('确定恢复默认术语表（基于Excel导入）？当前所有修改将丢失。')) {
+            termsData = DEFAULT_TERMS.map(item => [item[0], item[1]]);
+            saveData();
+            renderTable();
+        }
+    }
+
+    function updateStats() {
+        const total = termsData.length;
+        const visibleRows = Array.from(tbody.querySelectorAll('tr')).filter(tr => tr.style.display !== 'none').length;
+        termCountSpan.textContent = visibleRows;
+        totalCountSpan.textContent = total;
+        footerTotalSpan.textContent = total;
+        noResultDiv.classList.toggle('hidden', !(visibleRows === 0 && total > 0));
+    }
+
+    function escapeHtml(unsafe) {
+        return unsafe.replace(/[&<>"]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            if (m === '"') return '&quot;';
+            return m;
+        });
+    }
+
+    function renderTable() {
+        let html = '';
+        for (let i = 0; i < termsData.length; i++) {
+            const [cn, mn] = termsData[i];
+            html += `<tr data-index="${i}">
+                <td>${escapeHtml(cn)}</td>
+                <td>${escapeHtml(mn)}</td>
+                <td style="white-space: nowrap;">
+                    <button class="action-btn edit-btn" data-index="${i}" title="编辑">✏️</button>
+                    <button class="action-btn delete-btn" data-index="${i}" title="删除">🗑️</button>
+                </td>
+            </tr>`;
+        }
+        tbody.innerHTML = html;
+        filterTable();
+        updateStats();
+    }
+
+    function filterTable() {
+        const filter = searchInput.value.trim().toLowerCase();
+        const rows = tbody.querySelectorAll('tr');
+        let visibleCount = 0;
+        rows.forEach(row => {
+            const cells = row.querySelectorAll('td');
+            if (cells.length < 2) return;
+            const cn = cells[0].innerText.toLowerCase();
+            const mn = cells[1].innerText.toLowerCase();
+            const match = cn.includes(filter) || mn.includes(filter);
+            row.style.display = match ? '' : 'none';
+            if (match) visibleCount++;
+        });
+        termCountSpan.textContent = visibleCount;
+        noResultDiv.classList.toggle('hidden', !(visibleCount === 0 && termsData.length > 0));
+    }
+
+    function addTerm() {
+        const cn = newCnInput.value.trim();
+        const mn = newMnInput.value.trim();
+        if (!cn || !mn) {
+            alert('中文和蒙古文术语都不能为空');
+            return;
+        }
+        termsData.push([cn, mn]);
+        saveData();
+        renderTable();
+        newCnInput.value = '';
+        newMnInput.value = '';
+    }
+
+    function deleteTerm(index) {
+        if (confirm(`确定删除术语 "${termsData[index][0]}" 吗？`)) {
+            termsData.splice(index, 1);
+            saveData();
+            renderTable();
+        }
+    }
+
+    function enableEditMode(index) {
+        if (editingIndex !== -1) renderTable(); // 取消其他编辑
+        const row = tbody.querySelector(`tr[data-index="${index}"]`);
+        if (!row) return;
+        const cnCell = row.cells[0];
+        const mnCell = row.cells[1];
+        const actionCell = row.cells[2];
+        const originalCn = termsData[index][0];
+        const originalMn = termsData[index][1];
+
+        cnCell.innerHTML = `<input type="text" id="editCn" class="edit-input" value="${escapeHtml(originalCn)}">`;
+        mnCell.innerHTML = `<input type="text" id="editMn" class="edit-input" value="${escapeHtml(originalMn)}">`;
+        actionCell.innerHTML = `
+            <button class="action-btn save-btn" id="saveEditBtn" title="保存">✔️</button>
+            <button class="action-btn cancel-btn" id="cancelEditBtn" title="取消">✖️</button>
+        `;
+
+        document.getElementById('saveEditBtn').addEventListener('click', function() {
+            const newCn = document.getElementById('editCn').value.trim();
+            const newMn = document.getElementById('editMn').value.trim();
+            if (!newCn || !newMn) {
+                alert('中文和蒙古文不能为空');
+                return;
+            }
+            termsData[index] = [newCn, newMn];
+            saveData();
+            renderTable();
+            editingIndex = -1;
+        });
+
+        document.getElementById('cancelEditBtn').addEventListener('click', function() {
+            renderTable();
+            editingIndex = -1;
+        });
+
+        editingIndex = index;
+    }
+
+    function exportToCsv() {
+        if (!termsData.length) {
+            alert('没有术语可导出');
+            return;
+        }
+        const headers = ['中文 CN', 'Монгол MN'];
+        const escape = (str) => {
+            if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+                return '"' + str.replace(/"/g, '""') + '"';
+            }
+            return str;
+        };
+        const rows = termsData.map(row => `${escape(row[0])},${escape(row[1])}`);
+        const csvString = '\uFEFF' + [headers.map(escape).join(','), ...rows].join('\n');
+        const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `museum_terms_${new Date().toISOString().slice(0,10)}.csv`;
+        link.click();
+        URL.revokeObjectURL(link);
+    }
+
+    function init() {
+        loadData();
+        renderTable();
+
+        searchInput.addEventListener('input', filterTable);
+        clearBtn.addEventListener('click', function() {
+            searchInput.value = '';
+            filterTable();
+            searchInput.focus();
+        });
+
+        addTermBtn.addEventListener('click', addTerm);
+        newMnInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') addTerm(); });
+        newCnInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') addTerm(); });
+
+        exportBtn.addEventListener('click', exportToCsv);
+        resetBtn.addEventListener('click', resetToDefault);
+
+        tbody.addEventListener('click', (e) => {
+            const target = e.target.closest('button');
+            if (!target) return;
+            const index = target.getAttribute('data-index');
+            if (index === null) return;
+
+            if (target.classList.contains('edit-btn')) {
+                e.preventDefault();
+                enableEditMode(parseInt(index));
+            } else if (target.classList.contains('delete-btn')) {
+                e.preventDefault();
+                deleteTerm(parseInt(index));
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+})();
+</script>
+</body>
+</html>
